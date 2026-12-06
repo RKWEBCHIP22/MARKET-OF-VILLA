@@ -10,7 +10,7 @@ const path = require("path");
 require("dotenv").config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 10000;
 
 // JSON डेटा और फोटो के लिए सीमा
 app.use(express.json({ limit: "5mb" }));
@@ -42,7 +42,10 @@ pool.query("SELECT NOW()")
 // =====================================
 // GET ALL PRODUCTS
 // =====================================
-
+app.get('/',(req,res) => {
+    res.sendFile(path.join(__dirname,'public';
+        'index.html'));
+       });
 app.get("/api/products", async (req, res) => {
     try {
         const result = await pool.query(

@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Gaon Market</title>
+
+    <!-- CSS फाइल को जोड़ना -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">🏡 Apna Gaon <span>Market</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#market">Market</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="profile-btn" onclick="openProfile()">👤 Profile</button>
+            <button class="sell-btn" onclick="openSell()">+ Sell Item</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tag">🌿 आपका अपना गाँव का बाजार</span>
+
+            <h1>अपने गाँव में<br>
+                <span>खरीदो और बेचो</span>
+            </h1>
+
+            <p>
+                अब गाँव के लोग अपने सामान को ऑनलाइन बेच सकते हैं।
+                अपने गाँव का डिजिटल बाजार, सबके लिए।
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#market" class="main-btn">सामान देखें →</a>
+                <button class="outline-btn" onclick="openSell()">सामान बेचें +</button>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="floating-card">🌾 किसान बाजार</div>
+            <div class="big-emoji">🏡</div>
+            <div class="floating-card second">🛍️ अपना बाजार</div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="market" id="market">
+
+        <div class="section-heading">
+            <span>OUR MARKETPLACE</span>
+            <h2>गाँव का बाजार</h2>
+            <p>अपने आसपास उपलब्ध सामान खोजें</p>
+        </div>
+
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="search" placeholder="क्या खोजना चाहते हैं?">
+        </div>
+
+        <div class="category-list">
+            <button class="category active" onclick="filterCategory('all', this)">सभी</button>
+            <button class="category" onclick="filterCategory('कृषि', this)">🌾 कृषि</button>
+            <button class="category" onclick="filterCategory('इलेक्ट्रॉनिक्स', this)">📱 इलेक्ट्रॉनिक्स</button>
+            <button class="category" onclick="filterCategory('पशु', this)">🐄 पशु</button>
+            <button class="category" onclick="filterCategory('अन्य', this)">📦 अन्य</button>
+        </div>
+
+        <!-- Products JavaScript से दिखेंगे -->
+        <div class="products" id="products"></div>
+
+        <p class="empty-message" id="emptyMessage" hidden>
+            कोई सामान नहीं मिला।
+        </p>
+    </section>
+
+    <!-- Sell Section -->
+    <section class="sell-section">
+        <div>
+            <span>अपना व्यापार शुरू करें</span>
+            <h2>आपके पास कुछ बेचने के लिए है?</h2>
+            <p>अपने सामान की फोटो डालें और गाँव के लोगों तक पहुँचाएँ।</p>
+        </div>
+
+        <button onclick="openSell()">अभी सामान बेचें +</button>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="section-heading">
+            <span>ABOUT US</span>
+            <h2>हमारा उद्देश्य</h2>
+        </div>
+
+        <p>
+            Apna Gaon Market एक डिजिटल प्लेटफॉर्म है जहाँ गाँव के लोग
+            अपने सामान को ऑनलाइन दिखा सकते हैं और खरीद-बिक्री के लिए
+            एक-दूसरे से संपर्क कर सकते हैं।
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>🏡 Apna Gaon Market</h2>
+        <p>अपने गाँव का अपना डिजिटल बाजार ❤️</p>
+        <small>© 2026 Apna Gaon Market</small>
+    </footer>
+
+    <!-- Sell Product Modal -->
+    <div class="modal" id="sellModal">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeSell()">×</button>
+
+            <h2>अपना सामान बेचें</h2>
+            <p>नीचे सामान की जानकारी भरें।</p>
+
+            <form id="productForm">
+                <input type="text" id="productName" placeholder="सामान का नाम" required>
+
+                <input type="number" id="productPrice" placeholder="कीमत ₹" min="1" required>
+
+                <select id="productCategory" required>
+                    <option value="">Category चुनें</option>
+                    <option value="कृषि">कृषि</option>
+                    <option value="इलेक्ट्रॉनिक्स">इलेक्ट्रॉनिक्स</option>
+                    <option value="पशु">पशु</option>
+                    <option value="अन्य">अन्य</option>
+                </select>
+
+                <textarea id="productDescription" placeholder="सामान का विवरण" required></textarea>
+
+                <input type="text" id="sellerName" placeholder="आपका नाम" required>
+
+                <input type="tel" id="sellerPhone" placeholder="मोबाइल नंबर" pattern="[0-9]{10}" maxlength="10" required>
+
+                <label class="upload-label">
+                    📷 सामान की फोटो चुनें
+                    <input type="file" id="productImage" accept="image/*" required>
+                </label>
+
+                <img id="imagePreview" class="image-preview" alt="फोटो का Preview" hidden>
+
+                <button type="submit" class="submit-btn">सामान अपलोड करें</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-box profile-box">
+            <button class="close-btn" onclick="closeProfile()">×</button>
+            <h2>👤 मेरी प्रोफाइल</h2>
+            <p>आपके द्वारा अपलोड किए गए सामान की जानकारी यहाँ मिलेगी।</p>
+            <div id="profileDetails"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript फाइल -->
+    <script src="naak.js"></script>
+</body>
+</html>
