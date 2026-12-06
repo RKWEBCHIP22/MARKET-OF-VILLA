@@ -285,7 +285,7 @@ productForm.addEventListener("submit", function (event) {
 
     // Local Storage में सेव करना
     try {
-        saveProducts();
+        fetchrequest();
     } catch (error) {
         products.shift();
         alert("Browser की Storage भर गई है। छोटी फोटो चुनें या पुराने सामान हटाएँ।");
